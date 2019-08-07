@@ -4,7 +4,7 @@ exports.up = function(knex) {
     planetsTable.string("name").notNullable();
     planetsTable.string("img");
     planetsTable.string("type").references("types.slug");
-    planetsTable.string("miles_from_sun");
+    planetsTable.decimal("au_from_sun");
   });
 };
 
