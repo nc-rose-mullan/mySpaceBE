@@ -1,0 +1,16 @@
+{
+  "name": "space-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "'mocha spec/*'"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.17.1",
+    "knex": "^0.19.1",
+    "pg": "^7.12.0"
+  }
+}
