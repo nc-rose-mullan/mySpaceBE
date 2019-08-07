@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "'mocha spec/*'"
+    "test": "'mocha spec/*'",
+    "setup-dbs": "psql -f db/db-setup.sql"
   },
   "author": "",
   "license": "ISC",

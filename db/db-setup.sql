@@ -1,0 +1,5 @@
+DROP DATABASE IF EXISTS space_db;
+DROP DATABASE IF EXISTS space_db_test;
+
+CREATE DATABASE space_db;
+CREATE DATABASE space_db_test;
