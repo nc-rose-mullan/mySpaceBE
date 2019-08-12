@@ -1,3 +1,3 @@
-exports.getEndpoints = (req, res, next) => {
+exports.fetchEndpoints = (req, res, next) => {
   res.status(200).send({ endpoints: {} });
 };
