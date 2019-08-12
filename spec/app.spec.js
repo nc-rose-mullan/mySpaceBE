@@ -39,4 +39,17 @@ describe.only("/api", () => {
       );
     });
   });
+  describe("/planets", () => {
+    describe("success path", () => {
+      it("GET /planets - 200, returns array of planets", () => {
+        return request
+          .get("/api/planets")
+          .expect(200)
+          .then(({ body }) => {
+            expect(body.planets).to.have.length(8);
+          });
+      });
+    });
+    describe("error path", () => {});
+  });
 });
