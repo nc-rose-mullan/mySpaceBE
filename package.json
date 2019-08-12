@@ -4,8 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "'mocha spec/*'",
-    "setup-dbs": "psql -f db/db-setup.sql"
+    "test": "mocha ./spec/*.spec.js",
+    "setup-dbs": "psql -f db/db-setup.sql",
+    "migrate-latest": "knex migrate:latest",
+    "migrate-rollback": "knex migrate:rollback",
+    "seed": "knex seed:run"
   },
   "author": "",
   "license": "ISC",
@@ -13,5 +16,9 @@
     "express": "^4.17.1",
     "knex": "^0.19.1",
     "pg": "^7.12.0"
+  },
+  "devDependencies": {
+    "chai": "^4.2.0",
+    "mocha": "^6.2.0"
   }
 }
