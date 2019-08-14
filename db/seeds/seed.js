@@ -1,5 +1,5 @@
 const { typesData, planetsData, moonsData } = require("../data/index");
-const { createRef } = require("../utils/utils");
+const { createRef, formatData } = require("../utils/utils");
 
 exports.seed = connection => {
   return connection.migrate
@@ -16,7 +16,13 @@ exports.seed = connection => {
         .returning("*");
     })
     .then(planetsRows => {
-      // will continue when moon endpoints needed
       const planetsRef = createRef(planetsRows, "name", "planet_id");
+      const formattedMoons = formatData(
+        moonsData,
+        planetsRef,
+        "orbits",
+        "planet_id"
+      );
+      return connection("moons").insert(formattedMoons);
     });
 };
