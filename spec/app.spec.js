@@ -3,10 +3,13 @@ process.env.NODE_ENV = "test";
 const { expect } = require("chai");
 const supertest = require("supertest");
 const app = require("../app");
+const connection = require("../db/connection");
 
 const request = supertest(app);
 
 describe.only("/api", () => {
+  beforeEach(() => connection.seed.run());
+  after(() => connection.destroy());
   describe("success path", () => {
     it("GET 200: returns object", () => {
       return request
@@ -41,12 +44,32 @@ describe.only("/api", () => {
   });
   describe("/planets", () => {
     describe("success path", () => {
-      it("GET /planets - 200, returns array of planets", () => {
+      it("GET /planets - 200, returns array of planet objects", () => {
         return request
           .get("/api/planets")
           .expect(200)
-          .then(({ body }) => {
-            expect(body.planets).to.have.length(8);
+          .then(({ body: { planets } }) => {
+            expect(planets).to.have.length(8);
+            planets.forEach(planet => {
+              expect(planet).to.include.all.keys([
+                "planet_id",
+                "name",
+                "type",
+                "au_from_sun"
+              ]);
+            });
+          });
+      });
+      it("GET /planets - 200, planet objs contain moon_count", () => {
+        return request
+          .get("/api/planets")
+          .expect(200)
+          .then(({ body: { planets } }) => {
+            planets.forEach(planet => {
+              expect(planet).to.include.any.keys(["moon_count"]);
+              if (planet.name === "Jupiter")
+                expect(planet.moon_count).to.equal(2);
+            });
           });
       });
     });

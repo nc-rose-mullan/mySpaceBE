@@ -1,3 +1,16 @@
+const connection = require("../db/connection");
+
 exports.getPlanets = () => {
-  console.log("getting planets");
+  return connection("planets")
+    .select("planets.name", "planets.planet_id", "au_from_sun", "type")
+    .leftJoin("moons", "planets.planet_id", "moons.planet_id")
+    .count("moon_id as moon_count")
+    .groupBy("planets.planet_id")
+    .then(planets => {
+      return planets.map(planet => {
+        const planetCopy = { ...planet };
+        planetCopy.moon_count = +planetCopy.moon_count;
+        return planetCopy;
+      });
+    });
 };
