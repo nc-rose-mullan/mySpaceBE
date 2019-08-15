@@ -30,7 +30,7 @@ describe.only("space api", () => {
           .get("/bad-url")
           .expect(404)
           .then(({ body }) => {
-            expect(body.msg).to.equal("Path not found");
+            expect(body.msg).to.equal("Not found:Path not found");
           });
       });
       it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
@@ -143,7 +143,15 @@ describe.only("space api", () => {
           .get("/api/planets/99")
           .expect(404)
           .then(({ body: { msg } }) => {
-            expect(msg).to.equal("Planet not found under that id");
+            expect(msg).to.equal("Not found: Planet not found under that id");
+          });
+      });
+      it("GET - 400: for invalid id", () => {
+        return request
+          .get("/api/planets/badId")
+          .expect(400)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal("Bad request: Incorrect data type for id");
           });
       });
       it("POST PUT - 405: method not allowed", () => {

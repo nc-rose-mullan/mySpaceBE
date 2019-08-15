@@ -3,8 +3,13 @@ exports.handleInvalidMethod = (req, res, next) => {
 };
 
 exports.handleCustomErrors = (err, req, res, next) => {
-  if (err.status) {
-    return res.status(err.status).send({ msg: err.msg });
+  const refObj = {
+    404: "Not found",
+    400: "Bad request"
+  };
+  const { status, msg } = err;
+  if (status) {
+    return res.status(status).send({ msg: `${refObj[status]}: ${msg}` });
   } else {
     next(err);
   }
