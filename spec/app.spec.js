@@ -138,14 +138,14 @@ describe.only("space api", () => {
       });
     });
     describe("error path", () => {
-      // it("GET - 404: for non-existent but valid id", () => {
-      //   return request
-      //     .get("/api/planets/99")
-      //     .expect(404)
-      //     .then(({ body: { msg } }) => {
-      //       expect(msg).to.equal("Planet not found");
-      //     });
-      // });
+      it("GET - 404: for non-existent but valid id", () => {
+        return request
+          .get("/api/planets/99")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal("Planet not found under that id");
+          });
+      });
       it("POST PUT - 405: method not allowed", () => {
         const invalidMethods = ["post", "put"];
         return Promise.all(

@@ -28,10 +28,13 @@ exports.insertPlanet = newPlanet => {
 exports.getSinglePlanet = planet_id => {
   return connection("planets")
     .first("planets.name", "planets.planet_id", "au_from_sun", "type", "img")
-    .where("planets.planet_id", planet_id);
-  // .then(planet => {
-  //   if (!planet) {
-  //     Promise.reject({ status: 404, msg: "Planet not found under that id" });
-  //   } else return planet;
-  // });
+    .where("planets.planet_id", planet_id)
+    .then(planet => {
+      if (!planet) {
+        return Promise.reject({
+          status: 404,
+          msg: "Planet not found under that id"
+        });
+      } else return planet;
+    });
 };

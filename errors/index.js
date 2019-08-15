@@ -3,12 +3,9 @@ exports.handleInvalidMethod = (req, res, next) => {
 };
 
 exports.handleCustomErrors = (err, req, res, next) => {
-  console.log(err.status);
   if (err.status) {
-    console.log(err.status);
     return res.status(err.status).send({ msg: err.msg });
   } else {
-    console.log("hello");
     next(err);
   }
 };
