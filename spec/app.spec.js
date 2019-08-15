@@ -127,14 +127,36 @@ describe.only("space api", () => {
     });
   });
   describe("/api/planets/:planet_id", () => {
-    describe("success", () => {
+    describe("success path", () => {
       it("GET 200 for valid, existent id returns planet object", () => {
         return request
           .get("/api/planets/3")
           .expect(200)
-          .then(({ body: planet }) => {
+          .then(({ body: { planet } }) => {
             expect(planet.planet_id).to.equal(3);
           });
+      });
+    });
+    describe("error path", () => {
+      // it("GET - 404: for non-existent but valid id", () => {
+      //   return request
+      //     .get("/api/planets/99")
+      //     .expect(404)
+      //     .then(({ body: { msg } }) => {
+      //       expect(msg).to.equal("Planet not found");
+      //     });
+      // });
+      it("POST PUT - 405: method not allowed", () => {
+        const invalidMethods = ["post", "put"];
+        return Promise.all(
+          invalidMethods.map(method => {
+            return request[method]("/api/planets/3")
+              .expect(405)
+              .then(({ body }) => {
+                expect(body.msg).to.equal("Method not allowed");
+              });
+          })
+        );
       });
     });
   });
