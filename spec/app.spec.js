@@ -1,10 +1,13 @@
 process.env.NODE_ENV = "test";
 
-const { expect } = require("chai");
+const chai = require("chai");
+const chaiSorted = require("chai-sorted");
 const supertest = require("supertest");
 const app = require("../app");
 const connection = require("../db/connection");
 
+const { expect } = chai;
+chai.use(chaiSorted);
 const request = supertest(app);
 
 describe.only("/api", () => {
@@ -49,7 +52,7 @@ describe.only("/api", () => {
           .get("/api/planets")
           .expect(200)
           .then(({ body: { planets } }) => {
-            expect(planets).to.have.length(8);
+            expect(planets).to.have.length(3);
             planets.forEach(planet => {
               expect(planet).to.include.all.keys([
                 "planet_id",
@@ -67,12 +70,42 @@ describe.only("/api", () => {
           .then(({ body: { planets } }) => {
             planets.forEach(planet => {
               expect(planet).to.include.any.keys(["moon_count"]);
-              if (planet.name === "Jupiter")
+              if (planet.name === "planetB")
                 expect(planet.moon_count).to.equal(2);
             });
           });
       });
+      it("GET /planets - 200, sort order defaults to au_from_sun asc", () => {
+        return request
+          .get("/api/planets")
+          .expect(200)
+          .then(({ body: { planets } }) => {
+            expect(planets).to.be.sortedBy("au_from_sun", {
+              descending: false
+            });
+          });
+      });
+      // need to do other queries
+      it("POST /planets - 201, returns new planet with id", () => {
+        const newPlanet = {
+          name: "planetD",
+          type: "gas",
+          au_from_sun: 0.6,
+          img:
+            "http://cosmoknowledge.com/wp-content/uploads/2017/06/A-planetary-mass-object-the-size-of-Mars-may-be-lurking-in-the-outer-solar-system.-Heather-Roper-LPL-1.jpg"
+        };
+        return request
+          .post("/api/planets")
+          .send(newPlanet)
+          .expect(201)
+          .then(({ body: { planet } }) => {
+            console.log(planet);
+            expect(planet.planet_id).to.eql(4);
+          });
+      });
     });
-    describe("error path", () => {});
+    describe("error path", () => {
+      it("", () => {});
+    });
   });
 });

@@ -6,6 +6,7 @@ exports.getPlanets = () => {
     .leftJoin("moons", "planets.planet_id", "moons.planet_id")
     .count("moon_id as moon_count")
     .groupBy("planets.planet_id")
+    .orderBy("au_from_sun", "asc")
     .then(planets => {
       return planets.map(planet => {
         const planetCopy = { ...planet };
