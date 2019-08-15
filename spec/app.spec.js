@@ -10,42 +10,44 @@ const { expect } = chai;
 chai.use(chaiSorted);
 const request = supertest(app);
 
-describe.only("/api", () => {
+describe.only("space api", () => {
   beforeEach(() => connection.seed.run());
   after(() => connection.destroy());
-  describe("success path", () => {
-    it("GET 200: returns object", () => {
-      return request
-        .get("/api")
-        .expect(200)
-        .then(({ body }) => {
-          expect(body.endpoints).to.be.an("object");
-        });
+  describe("/api", () => {
+    describe("success path", () => {
+      it("GET 200: returns object", () => {
+        return request
+          .get("/api")
+          .expect(200)
+          .then(({ body }) => {
+            expect(body.endpoints).to.be.an("object");
+          });
+      });
+    });
+    describe("error path", () => {
+      it("GET /bad-url - 404: page not found", () => {
+        return request
+          .get("/bad-url")
+          .expect(404)
+          .then(({ body }) => {
+            expect(body.msg).to.equal("Path not found");
+          });
+      });
+      it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
+        const invalidMethods = ["post", "patch", "put", "delete"];
+        return Promise.all(
+          invalidMethods.map(method => {
+            return request[method]("/api")
+              .expect(405)
+              .then(({ body }) => {
+                expect(body.msg).to.equal("Method not allowed");
+              });
+          })
+        );
+      });
     });
   });
-  describe("error path", () => {
-    it("GET /bad-url - 404: page not found", () => {
-      return request
-        .get("/bad-url")
-        .expect(404)
-        .then(({ body }) => {
-          expect(body.msg).to.equal("Path not found");
-        });
-    });
-    it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
-      const invalidMethods = ["post", "patch", "put", "delete"];
-      return Promise.all(
-        invalidMethods.map(method => {
-          return request[method]("/api")
-            .expect(405)
-            .then(({ body }) => {
-              expect(body.msg).to.equal("Method not allowed");
-            });
-        })
-      );
-    });
-  });
-  describe("/planets", () => {
+  describe("/api/planets", () => {
     describe("success path", () => {
       it("GET /planets - 200, returns array of planet objects", () => {
         return request
@@ -121,6 +123,18 @@ describe.only("/api", () => {
               });
           })
         );
+      });
+    });
+  });
+  describe("/api/planets/:planet_id", () => {
+    describe("success", () => {
+      it("GET 200 for valid, existent id returns planet object", () => {
+        return request
+          .get("/api/planets/3")
+          .expect(200)
+          .then(({ body: planet }) => {
+            expect(planet.planet_id).to.equal(3);
+          });
       });
     });
   });
