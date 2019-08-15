@@ -1,6 +1,10 @@
 const express = require("express");
 const apiRouter = require("./routes/api-router");
-const { handle500, handleCustomErrors } = require("./errors/index");
+const {
+  handle500,
+  handleCustomErrors,
+  handlePsqlErrors
+} = require("./errors/index");
 
 const app = express();
 
@@ -13,6 +17,7 @@ app.all("/*", (req, res, next) => {
 });
 
 app.use(handleCustomErrors);
+app.use(handlePsqlErrors);
 app.use(handle500);
 
 module.exports = app;

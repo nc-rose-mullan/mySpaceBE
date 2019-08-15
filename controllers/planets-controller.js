@@ -18,7 +18,7 @@ exports.postPlanet = (req, res, next) => {
     .then(planet => {
       res.status(201).send({ planet });
     })
-    .catch(console.log);
+    .catch(next);
 };
 
 exports.fetchSinglePlanet = (req, res, next) => {

@@ -30,7 +30,7 @@ describe.only("space api", () => {
           .get("/bad-url")
           .expect(404)
           .then(({ body }) => {
-            expect(body.msg).to.equal("Not found:Path not found");
+            expect(body.msg).to.equal("Not found: Path not found");
           });
       });
       it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
@@ -92,9 +92,7 @@ describe.only("space api", () => {
         const newPlanet = {
           name: "planetD",
           type: "gas",
-          au_from_sun: 0.6,
-          img:
-            "http://cosmoknowledge.com/wp-content/uploads/2017/06/A-planetary-mass-object-the-size-of-Mars-may-be-lurking-in-the-outer-solar-system.-Heather-Roper-LPL-1.jpg"
+          au_from_sun: 0.6
         };
         return request
           .post("/api/planets")
@@ -109,6 +107,28 @@ describe.only("space api", () => {
               "au_from_sun"
             ]);
           });
+      });
+      it("POST /planets - 400, returns new planet with id", () => {
+        const vitalKeys = ["au_from_sun", "name", "type"];
+        return Promise.all(
+          vitalKeys.map(key => {
+            const newPlanet = {
+              name: "planetD",
+              type: "gas",
+              au_from_sun: 0.6
+            };
+            delete newPlanet[key];
+            return request
+              .post("/api/planets")
+              .send(newPlanet)
+              .expect(400)
+              .then(({ body: { msg } }) => {
+                expect(msg).to.equal(
+                  "Bad request: Missing keys in post request"
+                );
+              });
+          })
+        );
       });
     });
     describe("error path", () => {

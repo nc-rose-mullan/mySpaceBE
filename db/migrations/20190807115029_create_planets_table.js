@@ -3,8 +3,11 @@ exports.up = function(knex) {
     planetsTable.increments("planet_id");
     planetsTable.string("name").notNullable();
     planetsTable.string("img");
-    planetsTable.string("type").references("types.slug");
-    planetsTable.decimal("au_from_sun");
+    planetsTable
+      .string("type")
+      .references("types.slug")
+      .notNullable();
+    planetsTable.decimal("au_from_sun").notNullable();
   });
 };
 

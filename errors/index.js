@@ -1,18 +1,29 @@
+const refObj = {
+  404: "Not found",
+  400: "Bad request"
+};
+
 exports.handleInvalidMethod = (req, res, next) => {
   res.status(405).send({ msg: "Method not allowed" });
 };
 
 exports.handleCustomErrors = (err, req, res, next) => {
-  const refObj = {
-    404: "Not found",
-    400: "Bad request"
-  };
   const { status, msg } = err;
   if (status) {
     return res.status(status).send({ msg: `${refObj[status]}: ${msg}` });
   } else {
     next(err);
   }
+};
+
+exports.handlePsqlErrors = (err, req, res, next) => {
+  const psqlErrors = {
+    "23502": { status: 400, msg: "Missing keys in post request" }
+  };
+  if (psqlErrors[err.code]) {
+    const { status, msg } = psqlErrors[err.code];
+    return res.status(status).send({ msg: `${refObj[status]}: ${msg}` });
+  } else next(err);
 };
 
 exports.handle500 = (err, req, res, next) => {
