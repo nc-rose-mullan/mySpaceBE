@@ -99,13 +99,29 @@ describe.only("/api", () => {
           .send(newPlanet)
           .expect(201)
           .then(({ body: { planet } }) => {
-            console.log(planet);
             expect(planet.planet_id).to.eql(4);
+            expect(planet).to.include.all.keys([
+              "planet_id",
+              "name",
+              "type",
+              "au_from_sun"
+            ]);
           });
       });
     });
     describe("error path", () => {
-      it("", () => {});
+      it("PATCH PUT DELETE /planets - 405: method not allowed", () => {
+        const invalidMethods = ["patch", "put", "delete"];
+        return Promise.all(
+          invalidMethods.map(method => {
+            return request[method]("/api/planets")
+              .expect(405)
+              .then(({ body }) => {
+                expect(body.msg).to.equal("Method not allowed");
+              });
+          })
+        );
+      });
     });
   });
 });

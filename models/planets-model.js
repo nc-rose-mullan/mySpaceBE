@@ -15,3 +15,12 @@ exports.getPlanets = () => {
       });
     });
 };
+
+exports.insertPlanet = newPlanet => {
+  return connection("planets")
+    .insert(newPlanet)
+    .returning("*")
+    .then(([addedPlanet]) => {
+      return addedPlanet;
+    });
+};
