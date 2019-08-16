@@ -112,6 +112,22 @@ describe.only("space api", () => {
             });
           });
       });
+      it("GET ?type - 200 and only results for that type when passed existing type", () => {
+        const validTypes = ["rock", "gas"];
+        return Promise.all(
+          validTypes.map(type => {
+            return request
+              .get(`/api/planets?type=${type}`)
+              .expect(200)
+              .then(({ body: { planets } }) => {
+                const isSameType = planets.every(
+                  planet => planet.type === type
+                );
+                expect(isSameType).to.equal(true);
+              });
+          })
+        );
+      });
       it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
           name: "planetD",
