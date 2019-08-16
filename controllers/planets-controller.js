@@ -6,9 +6,9 @@ const {
 
 exports.fetchPlanets = (req, res, next) => {
   const {
-    query: { sort_by }
+    query: { sort_by, order_by }
   } = req;
-  getPlanets(sort_by)
+  getPlanets(sort_by, order_by)
     .then(planets => {
       res.status(200).send({ planets });
     })

@@ -1,12 +1,12 @@
 const connection = require("../db/connection");
 
-exports.getPlanets = (sort_by = "au_from_sun") => {
+exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc") => {
   return connection("planets")
     .select("planets.name", "planets.planet_id", "au_from_sun", "type")
     .leftJoin("moons", "planets.planet_id", "moons.planet_id")
     .count("moon_id as moon_count")
     .groupBy("planets.planet_id")
-    .orderBy(sort_by, "asc")
+    .orderBy(sort_by, order_by)
     .then(planets => {
       return planets.map(planet => {
         const planetCopy = { ...planet };

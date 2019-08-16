@@ -87,7 +87,7 @@ describe.only("space api", () => {
             });
           });
       });
-      it.only("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
+      it("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
         const validSortBys = ["name", "moon_count"];
         return Promise.all(
           validSortBys.map(sort_criteria => {
@@ -102,7 +102,16 @@ describe.only("space api", () => {
           })
         );
       });
-      // need to do other queries
+      it("GET ?order_by - 200 and asc results when passed asc to order_by query", () => {
+        return request
+          .get("/api/planets?order_by=desc")
+          .expect(200)
+          .then(({ body: { planets } }) => {
+            expect(planets).to.be.sortedBy("au_from_sun", {
+              descending: true
+            });
+          });
+      });
       it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
           name: "planetD",
