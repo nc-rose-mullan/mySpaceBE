@@ -128,6 +128,14 @@ describe.only("space api", () => {
           })
         );
       });
+      it("GET ?non_existent_key - 200 and ignores non-existent keys", () => {
+        return request
+          .get("/api/planets?non_existent_key=nothing")
+          .expect(200)
+          .then(({ body: { planets } }) => {
+            expect(planets).to.have.length(3);
+          });
+      });
       it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
           name: "planetD",
