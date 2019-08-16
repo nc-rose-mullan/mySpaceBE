@@ -1,6 +1,6 @@
 exports.planetsData = [
   {
-    name: "planetA",
+    name: "PlanetA",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/1200px-Mercury_in_color_-_Prockter07-edit1.jpg",
     type: "rock",

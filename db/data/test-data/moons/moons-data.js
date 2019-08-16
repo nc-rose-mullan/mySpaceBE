@@ -1,7 +1,7 @@
 exports.moonsData = [
-  { name: "moonA", orbits: "planetA" },
-  { name: "moonB", orbits: "planetA" },
-  { name: "moonC", orbits: "planetB" },
-  { name: "moonD", orbits: "planetB" },
-  { name: "moonE", orbits: "planetB" }
+  { name: "moonA", orbits: "PlanetA" },
+  { name: "moonB", orbits: "PlanetA" },
+  { name: "moonC", orbits: "PlanetB" },
+  { name: "moonD", orbits: "PlanetB" },
+  { name: "moonE", orbits: "PlanetB" }
 ];
