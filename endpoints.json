@@ -1,0 +1,22 @@
+{
+  "endpoints": {
+    "api/planets": {
+      "GET": {
+        "acceptableQueries": [""],
+        "exampleResponse": {}
+      },
+      "POST": {
+        "exampleRequest": {},
+        "exampleResponse": {}
+      }
+    },
+    "api/planets/:planet_id": {
+      "GET": {
+        "exampleResponse": {}
+      },
+      "DELETE": {
+        "exampleResponse": {}
+      }
+    }
+  }
+}
