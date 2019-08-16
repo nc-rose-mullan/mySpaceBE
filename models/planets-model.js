@@ -2,6 +2,11 @@ const connection = require("../db/connection");
 const { checkTypeExistence } = require("./types-model");
 
 exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
+  if (!["asc", "desc"].includes(order_by))
+    return Promise.reject({
+      status: 404,
+      msg: "Value in query does not exist in database"
+    });
   return connection("planets")
     .select("planets.name", "planets.planet_id", "au_from_sun", "type")
     .leftJoin("moons", "planets.planet_id", "moons.planet_id")
