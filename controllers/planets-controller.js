@@ -12,7 +12,7 @@ exports.fetchPlanets = (req, res, next) => {
     .then(planets => {
       res.status(200).send({ planets });
     })
-    .catch(console.log);
+    .catch(next);
 };
 
 exports.postPlanet = (req, res, next) => {

@@ -1,4 +1,5 @@
 const connection = require("../db/connection");
+const { checkTypeExistence } = require("./types-model");
 
 exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
   return connection("planets")
@@ -11,11 +12,20 @@ exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
       if (type) query.where({ type });
     })
     .then(planets => {
-      return planets.map(planet => {
-        const planetCopy = { ...planet };
-        planetCopy.moon_count = +planetCopy.moon_count;
-        return planetCopy;
-      });
+      if (planets.length === 0) {
+        return Promise.all([planets, checkTypeExistence(type)]);
+      } else {
+        const typeExists = true;
+        return [planets, typeExists];
+      }
+    })
+    .then(([planets, typeExists]) => {
+      if (typeExists) return planets;
+      else
+        return Promise.reject({
+          status: 404,
+          msg: "Type does not exist in database"
+        });
     });
 };
 

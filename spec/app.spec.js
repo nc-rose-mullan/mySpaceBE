@@ -150,6 +150,14 @@ describe.only("space api", () => {
       });
     });
     describe("error path", () => {
+      it("GET ?type=non-existent - 404, not found", () => {
+        return request
+          .get("/api/planets?type=non-existent")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal("Not found: Type does not exist in database");
+          });
+      });
       it("POST - 400 when missing necessary keys from post req", () => {
         const vitalKeys = ["au_from_sun", "name", "type"];
         return Promise.all(
@@ -259,3 +267,7 @@ describe.only("space api", () => {
     });
   });
 });
+
+// describe('checkExistence models', () => {
+
+// })
