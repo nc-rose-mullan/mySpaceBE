@@ -108,7 +108,7 @@ describe.only("space api", () => {
             ]);
           });
       });
-      it("POST /planets - 400, returns new planet with id", () => {
+      it("POST /planets - 400 when missing necessary keys from post req", () => {
         const vitalKeys = ["au_from_sun", "name", "type"];
         return Promise.all(
           vitalKeys.map(key => {
@@ -129,6 +129,22 @@ describe.only("space api", () => {
               });
           })
         );
+      });
+      it("POST /planets - 400 when passed incorrect datatypes in post req", () => {
+        const newPlanet = {
+          name: "planetD",
+          type: "gas",
+          au_from_sun: "iShouldBeANumber"
+        };
+        return request
+          .post("/api/planets")
+          .send(newPlanet)
+          .expect(400)
+          .then(({ body }) => {
+            expect(body.msg).to.equal(
+              "Bad request: Invalid datatype in post request"
+            );
+          });
       });
     });
     describe("error path", () => {
