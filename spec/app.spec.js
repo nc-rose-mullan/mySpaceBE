@@ -166,6 +166,16 @@ describe.only("space api", () => {
             expect(msg).to.equal("Not found: Type does not exist in database");
           });
       });
+      it.only("GET ?sort_by=non-existent-criteria - 404, not found", () => {
+        return request
+          .get("/api/planets?sort_by=non-existent-criteria")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal(
+              "Not found: Value in query does not exist in database"
+            );
+          });
+      });
       it("POST - 400 when missing necessary keys from post req", () => {
         const vitalKeys = ["au_from_sun", "name", "type"];
         return Promise.all(
