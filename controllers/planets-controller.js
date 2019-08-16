@@ -5,7 +5,10 @@ const {
 } = require("../models/planets-model");
 
 exports.fetchPlanets = (req, res, next) => {
-  getPlanets()
+  const {
+    query: { sort_by }
+  } = req;
+  getPlanets(sort_by)
     .then(planets => {
       res.status(200).send({ planets });
     })

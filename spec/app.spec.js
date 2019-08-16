@@ -87,6 +87,21 @@ describe.only("space api", () => {
             });
           });
       });
+      it.only("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
+        const validSortBys = ["name", "moon_count"];
+        return Promise.all(
+          validSortBys.map(sort_criteria => {
+            return request
+              .get(`/api/planets?sort_by=${sort_criteria}`)
+              .expect(200)
+              .then(({ body: { planets } }) => {
+                expect(planets).to.be.sortedBy(sort_criteria, {
+                  descending: false
+                });
+              });
+          })
+        );
+      });
       // need to do other queries
       it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
@@ -148,7 +163,7 @@ describe.only("space api", () => {
             );
           });
       });
-      it("POST - 404 when passed noexistent type", () => {
+      it("POST - 404 when passed non-existent type", () => {
         const newPlanet = {
           name: "planetD",
           type: "plasma",
