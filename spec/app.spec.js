@@ -49,7 +49,7 @@ describe.only("space api", () => {
   });
   describe("/api/planets", () => {
     describe("success path", () => {
-      it("GET /planets - 200, returns array of planet objects", () => {
+      it("GET - 200, returns array of planet objects", () => {
         return request
           .get("/api/planets")
           .expect(200)
@@ -65,7 +65,7 @@ describe.only("space api", () => {
             });
           });
       });
-      it("GET /planets - 200, planet objs contain moon_count", () => {
+      it("GET - 200, planet objs contain moon_count", () => {
         return request
           .get("/api/planets")
           .expect(200)
@@ -77,7 +77,7 @@ describe.only("space api", () => {
             });
           });
       });
-      it("GET /planets - 200, sort order defaults to au_from_sun asc", () => {
+      it("GET - 200, sort order defaults to au_from_sun asc", () => {
         return request
           .get("/api/planets")
           .expect(200)
@@ -88,7 +88,7 @@ describe.only("space api", () => {
           });
       });
       // need to do other queries
-      it("POST /planets - 201, returns new planet with id", () => {
+      it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
           name: "planetD",
           type: "gas",
@@ -108,7 +108,9 @@ describe.only("space api", () => {
             ]);
           });
       });
-      it("POST /planets - 400 when missing necessary keys from post req", () => {
+    });
+    describe("error path", () => {
+      it("POST - 400 when missing necessary keys from post req", () => {
         const vitalKeys = ["au_from_sun", "name", "type"];
         return Promise.all(
           vitalKeys.map(key => {
@@ -130,7 +132,7 @@ describe.only("space api", () => {
           })
         );
       });
-      it("POST /planets - 400 when passed incorrect datatypes in post req", () => {
+      it("POST - 400 when passed incorrect datatypes in post req", () => {
         const newPlanet = {
           name: "planetD",
           type: "gas",
@@ -140,14 +142,26 @@ describe.only("space api", () => {
           .post("/api/planets")
           .send(newPlanet)
           .expect(400)
-          .then(({ body }) => {
-            expect(body.msg).to.equal(
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal(
               "Bad request: Invalid datatype in post request"
             );
           });
       });
-    });
-    describe("error path", () => {
+      it("POST - 404 when passed noexistent type", () => {
+        const newPlanet = {
+          name: "planetD",
+          type: "plasma",
+          au_from_sun: 1
+        };
+        return request
+          .post("/api/planets")
+          .send(newPlanet)
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal("Not found: Type does not exist in database");
+          });
+      });
       it("PATCH PUT DELETE /planets - 405: method not allowed", () => {
         const invalidMethods = ["patch", "put", "delete"];
         return Promise.all(

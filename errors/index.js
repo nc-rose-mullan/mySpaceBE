@@ -19,7 +19,8 @@ exports.handleCustomErrors = (err, req, res, next) => {
 exports.handlePsqlErrors = (err, req, res, next) => {
   const psqlErrors = {
     "23502": { status: 400, msg: "Missing keys in post request" },
-    "22P02": { status: 400, msg: "Invalid datatype in post request" }
+    "22P02": { status: 400, msg: "Invalid datatype in post request" },
+    "23503": { status: 404, msg: "Type does not exist in database" }
   };
   if (psqlErrors[err.code]) {
     const { status, msg } = psqlErrors[err.code];
