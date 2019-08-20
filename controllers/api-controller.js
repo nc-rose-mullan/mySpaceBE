@@ -1,3 +1,6 @@
+const { getEndpoints } = require("../models/api-model");
+
 exports.fetchEndpoints = (req, res, next) => {
-  res.status(200).send({ endpoints: {} });
+  const endpoints = getEndpoints();
+  res.status(200).send(endpoints);
 };

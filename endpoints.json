@@ -2,20 +2,61 @@
   "endpoints": {
     "api/planets": {
       "GET": {
-        "acceptableQueries": [""],
-        "exampleResponse": {}
+        "acceptableQueries": {
+          "sort_by": ["au_from_sun", "name", "moon_count"],
+          "order_by": ["asc", "desc"],
+          "type": ["rock", "gas"]
+        },
+        "exampleResponse": {
+          "planets": [
+            {
+              "name": "Mercury",
+              "planet_id": 1,
+              "au_from_sun": "0.39",
+              "type": "rock",
+              "moon_count": "0"
+            },
+            {
+              "name": "Venus",
+              "planet_id": 2,
+              "au_from_sun": "0.72",
+              "type": "rock",
+              "moon_count": "0"
+            }
+          ]
+        }
       },
       "POST": {
-        "exampleRequest": {},
-        "exampleResponse": {}
+        "exampleRequest": {
+          "name": "Gallifrey",
+          "au_from_sun": 7.5,
+          "type": "rock"
+        },
+        "exampleResponse": {
+          "planet": {
+            "planet_id": 9,
+            "name": "Gallifrey",
+            "img": null,
+            "type": "rock",
+            "au_from_sun": "7.5"
+          }
+        }
       }
     },
     "api/planets/:planet_id": {
       "GET": {
-        "exampleResponse": {}
+        "exampleResponse": {
+          "planet": {
+            "name": "Mars",
+            "planet_id": 4,
+            "au_from_sun": "1.52",
+            "type": "rock",
+            "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/440px-OSIRIS_Mars_true_color.jpg"
+          }
+        }
       },
       "DELETE": {
-        "exampleResponse": {}
+        "status": "work in progress"
       }
     }
   }
