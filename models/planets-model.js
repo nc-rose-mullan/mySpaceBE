@@ -34,7 +34,8 @@ exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
     });
 };
 
-exports.insertPlanet = newPlanet => {
+exports.insertPlanet = (name, type, au_from_sun, img) => {
+  const newPlanet = { name, type, au_from_sun, img };
   return connection("planets")
     .insert(newPlanet)
     .returning("*")

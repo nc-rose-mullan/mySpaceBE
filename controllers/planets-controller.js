@@ -16,8 +16,10 @@ exports.fetchPlanets = (req, res, next) => {
 };
 
 exports.postPlanet = (req, res, next) => {
-  const { body: newPlanet } = req;
-  insertPlanet(newPlanet)
+  const {
+    body: { name, type, au_from_sun, img }
+  } = req;
+  insertPlanet(name, type, au_from_sun, img)
     .then(planet => {
       res.status(201).send({ planet });
     })

@@ -156,6 +156,27 @@ describe.only("space api", () => {
             ]);
           });
       });
+      it("POST 201 - ignore extra keys in request", () => {
+        const newPlanet = {
+          name: "planetD",
+          type: "gas",
+          au_from_sun: 0.6,
+          non_existent_key: "iShouldntBeHere"
+        };
+        return request
+          .post("/api/planets")
+          .send(newPlanet)
+          .expect(201)
+          .then(({ body: { planet } }) => {
+            expect(planet.planet_id).to.eql(4);
+            expect(planet).to.include.all.keys([
+              "planet_id",
+              "name",
+              "type",
+              "au_from_sun"
+            ]);
+          });
+      });
     });
     describe("error path", () => {
       it("GET ?type=non-existent - 404, not found", () => {
