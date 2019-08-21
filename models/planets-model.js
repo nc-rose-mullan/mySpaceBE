@@ -8,7 +8,7 @@ exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
       msg: "Value in query does not exist in database"
     });
   return connection("planets")
-    .select("planets.name", "planets.planet_id", "au_from_sun", "type")
+    .select("planets.name", "planets.planet_id", "au_from_sun")
     .leftJoin("moons", "planets.planet_id", "moons.planet_id")
     .count("moon_id as moon_count")
     .groupBy("planets.planet_id")
