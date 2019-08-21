@@ -4,8 +4,7 @@
       "GET": {
         "acceptableQueries": {
           "sort_by": ["au_from_sun", "name", "moon_count"],
-          "order_by": ["asc", "desc"],
-          "type": ["rock", "gas"]
+          "order_by": ["asc", "desc"]
         },
         "exampleResponse": {
           "planets": [
@@ -13,14 +12,12 @@
               "name": "Mercury",
               "planet_id": 1,
               "au_from_sun": "0.39",
-              "type": "rock",
               "moon_count": "0"
             },
             {
               "name": "Venus",
               "planet_id": 2,
               "au_from_sun": "0.72",
-              "type": "rock",
               "moon_count": "0"
             }
           ]
