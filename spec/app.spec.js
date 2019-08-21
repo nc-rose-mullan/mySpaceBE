@@ -54,13 +54,12 @@ describe.only("space api", () => {
           .get("/api/planets")
           .expect(200)
           .then(({ body: { planets } }) => {
-            console.log(planets);
             expect(planets).to.have.length(3);
             planets.forEach(planet => {
               expect(planet).to.include.all.keys([
                 "planet_id",
                 "name",
-                // "type",
+                "type",
                 "au_from_sun"
               ]);
             });
@@ -113,22 +112,22 @@ describe.only("space api", () => {
             });
           });
       });
-      // it("GET ?type - 200 and only results for that type when passed existing type", () => {
-      //   const validTypes = ["rock", "gas"];
-      //   return Promise.all(
-      //     validTypes.map(type => {
-      //       return request
-      //         .get(`/api/planets?type=${type}`)
-      //         .expect(200)
-      //         .then(({ body: { planets } }) => {
-      //           const isSameType = planets.every(
-      //             planet => planet.type === type
-      //           );
-      //           expect(isSameType).to.equal(true);
-      //         });
-      //     })
-      //   );
-      // });
+      it("GET ?type - 200 and only results for that type when passed existing type", () => {
+        const validTypes = ["rock", "gas"];
+        return Promise.all(
+          validTypes.map(type => {
+            return request
+              .get(`/api/planets?type=${type}`)
+              .expect(200)
+              .then(({ body: { planets } }) => {
+                const isSameType = planets.every(
+                  planet => planet.type === type
+                );
+                expect(isSameType).to.equal(true);
+              });
+          })
+        );
+      });
       it("GET ?non_existent_key - 200 and ignores non-existent keys", () => {
         return request
           .get("/api/planets?non_existent_key=nothing")
@@ -180,14 +179,14 @@ describe.only("space api", () => {
       });
     });
     describe("error path", () => {
-      // it("GET ?type=non-existent - 404, not found", () => {
-      //   return request
-      //     .get("/api/planets?type=non-existent")
-      //     .expect(404)
-      //     .then(({ body: { msg } }) => {
-      //       expect(msg).to.equal("Not found: Type does not exist in database");
-      //     });
-      // });
+      it("GET ?type=non-existent - 404, not found", () => {
+        return request
+          .get("/api/planets?type=non-existent")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal("Not found: Type does not exist in database");
+          });
+      });
       it("GET ?sort_by=non-existent-criteria - 404, not found", () => {
         return request
           .get("/api/planets?sort_by=non-existent-criteria")
@@ -289,7 +288,10 @@ describe.only("space api", () => {
               "type",
               "au_from_sun",
               "img",
-              "moon_count"
+              "moon_count",
+              "mean_diameter_miles",
+              "fun_fact",
+              "mean_temp_c"
             ]);
             expect(+planet.moon_count).to.equal(3);
           });
