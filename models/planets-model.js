@@ -54,6 +54,9 @@ exports.getSinglePlanet = planet_id => {
     return connection("planets")
       .first("planets.name", "planets.planet_id", "au_from_sun", "type", "img")
       .where("planets.planet_id", planet_id)
+      .leftJoin("moons", "planets.planet_id", "moons.planet_id")
+      .count("moon_id as moon_count")
+      .groupBy("planets.planet_id")
       .then(planet => {
         if (!planet) {
           return Promise.reject({
