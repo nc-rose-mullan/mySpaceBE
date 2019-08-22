@@ -4,7 +4,8 @@
       "GET": {
         "acceptableQueries": {
           "sort_by": ["au_from_sun", "name", "moon_count"],
-          "order_by": ["asc", "desc"]
+          "order_by": ["asc", "desc"],
+          "type": ["rock", "gas"]
         },
         "exampleResponse": {
           "planets": [
@@ -18,6 +19,7 @@
               "name": "Venus",
               "planet_id": 2,
               "au_from_sun": "0.72",
+              "type": "rock",
               "moon_count": "0"
             }
           ]
@@ -44,11 +46,15 @@
       "GET": {
         "exampleResponse": {
           "planet": {
-            "name": "Mars",
-            "planet_id": 4,
-            "au_from_sun": "1.52",
+            "name": "Earth",
+            "planet_id": 3,
+            "au_from_sun": "1.00",
             "type": "rock",
-            "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/440px-OSIRIS_Mars_true_color.jpg"
+            "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/440px-The_Earth_seen_from_Apollo_17.jpg",
+            "mean_diameter_miles": "7926",
+            "fun_fact": "The rotation of the Earth is gradually slowing down. The deceleration of the Earth’s rotation is very slow, approximately 17 milliseconds per hundred years. Eventually this will lengthen our days but it will take around 140 million years before our day will have increased from 24 to 25 hours.",
+            "mean_temp_c": "15",
+            "moon_count": "1"
           }
         }
       },
