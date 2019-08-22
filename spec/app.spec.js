@@ -259,6 +259,22 @@ describe.only("space api", () => {
             expect(msg).to.equal("Not found: Type does not exist in database");
           });
       });
+      it("POST - 422 when passed number too large", () => {
+        const newPlanet = {
+          name: "planetD",
+          type: "rock",
+          au_from_sun: 9999999
+        };
+        return request
+          .post("/api/planets")
+          .send(newPlanet)
+          .expect(422)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal(
+              "Unprocessable Entity: Number input too large"
+            );
+          });
+      });
       it("PATCH PUT DELETE /planets - 405: method not allowed", () => {
         const invalidMethods = ["patch", "put", "delete"];
         return Promise.all(
@@ -280,7 +296,6 @@ describe.only("space api", () => {
           .get("/api/planets/3")
           .expect(200)
           .then(({ body: { planet } }) => {
-            console.log(planet);
             expect(planet.planet_id).to.equal(3);
             expect(planet).to.have.keys([
               "name",
