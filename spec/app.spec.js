@@ -263,7 +263,7 @@ describe.only("space api", () => {
         const newPlanet = {
           name: "planetD",
           type: "rock",
-          au_from_sun: 9999999
+          au_from_sun: 9999999999
         };
         return request
           .post("/api/planets")
