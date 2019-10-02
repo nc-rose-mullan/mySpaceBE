@@ -4,7 +4,7 @@ This is an express server with a psql database created for the routing and posti
 
 ## Hosting
 
-- The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api). It will _not_ automatically deploy yet so you will need to push any changes to `heroku master` branch.
+- The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api) https://space-facts.herokuapp.com/api. It will _not_ automatically deploy yet so you will need to push any changes to `heroku master` branch.
 - The Heroku app is owned by Izzi's account, but will be transferred to the `dev-team` account once the account has been authorised with a credit card.
 - The database is also hosted on Heroku.
 
