@@ -6,8 +6,7 @@ This is an express server with a psql database created for the routing and posti
 
 - The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api). It will _not_ automatically deploy yet so you will need to push any changes to `heroku master` branch.
 - The Heroku app is owned by Izzi's account, but will be transferred to the `dev-team` account once the account has been authorised with a credit card.
-- The database is also hosted on Heroku. **CHECK**
-- The production `DB_URL` can be found in the Heroku app's environment variables. **CHECK**
+- The database is also hosted on Heroku.
 
 ## Endpoints
 
@@ -57,9 +56,9 @@ The endpoints serve up the following:
 | au_from_sun         | REQUIRED     | number (**must be a small number**, ideally < 99, can be decimal) |
 | type                | REQUIRED     | string (**must be either 'rock' or 'gas'**)                       |
 | img                 | not required | string                                                            |
-| mean_diameter_miles | not required | string ??? **check**                                              |
+| mean_diameter_miles | not required | number                                                            |
 | fun_fact            | not required | string                                                            |
-| mean_temp_c         | not required | string ??? **check**                                              |
+| mean_temp_c         | not required | number                                                            |
 
 - Example request body
 
