@@ -14,7 +14,7 @@ exports.moonsData = [
   { moon_name: "Metis", orbits: "Jupiter" },
   { moon_name: "Carme", orbits: "Jupiter" },
   { moon_name: "Sinope", orbits: "Jupiter" },
-  { moon_moon_name: "Lysithea", orbits: "Jupiter" },
+  { moon_name: "Lysithea", orbits: "Jupiter" },
   { moon_name: "Ananke", orbits: "Jupiter" },
   { moon_name: "Leda", orbits: "Jupiter" },
   { moon_name: "Themisto", orbits: "Jupiter" },
