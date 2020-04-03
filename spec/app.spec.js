@@ -407,7 +407,26 @@ describe.only("space api", () => {
       });
     });
     describe("error path", () => {
-      xit("", () => {});
+      it("GET ?sort_by=non-existent-criteria - 404, not found", () => {
+        return request
+          .get("/api/moons?sort_by=non-existent-criteria")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal(
+              "Not found: Value in query does not exist in database"
+            );
+          });
+      });
+      it("GET ?order_by=non-existent-criteria - 404, not found", () => {
+        return request
+          .get("/api/moons?order_by=non-existent-criteria")
+          .expect(404)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal(
+              "Not found: Value in query does not exist in database"
+            );
+          });
+      });
     });
   });
 });
