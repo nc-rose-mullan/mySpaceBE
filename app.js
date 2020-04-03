@@ -4,7 +4,8 @@ const apiRouter = require("./routes/api-router");
 const {
   handle500,
   handleCustomErrors,
-  handlePsqlErrors
+  handlePsqlErrors,
+  handleInvalidMethod
 } = require("./errors/index");
 
 const app = express();
@@ -12,7 +13,18 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app
+  .route("/")
+  .get((req, res, next) => {
+    res.status(200).send({
+      msg:
+        "Welcome to our planets api! Go to /api for a list of the endpoints available"
+    });
+  })
+  .all(handleInvalidMethod);
+
 app.use("/api", apiRouter);
+
 app.all("/*", (req, res, next) => {
   next({ status: 404, msg: "Path not found" });
 });

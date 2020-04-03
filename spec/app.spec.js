@@ -13,14 +13,16 @@ const request = supertest(app);
 describe("space api", () => {
   beforeEach(() => connection.seed.run());
   after(() => connection.destroy());
-  describe("/api", () => {
+  describe("/", () => {
     describe("success path", () => {
-      it("GET 200: returns object", () => {
+      it("GET 200: returns status ok", () => {
         return request
-          .get("/api")
+          .get("/")
           .expect(200)
           .then(({ body }) => {
-            expect(body.endpoints).to.be.an("object");
+            expect(body.msg).to.equal(
+              "Welcome to our planets api! Go to /api for a list of the endpoints available"
+            );
           });
       });
     });
@@ -33,6 +35,32 @@ describe("space api", () => {
             expect(body.msg).to.equal("Not found: Path not found");
           });
       });
+      it("PATCH DELETE PUT POST / - 405: method not allowed", () => {
+        const invalidMethods = ["post", "patch", "put", "delete"];
+        return Promise.all(
+          invalidMethods.map(method => {
+            return request[method]("/")
+              .expect(405)
+              .then(({ body }) => {
+                expect(body.msg).to.equal("Method not allowed");
+              });
+          })
+        );
+      });
+    });
+  });
+  describe("/api", () => {
+    describe("success path", () => {
+      it("GET 200: returns object", () => {
+        return request
+          .get("/api")
+          .expect(200)
+          .then(({ body }) => {
+            expect(body.endpoints).to.be.an("object");
+          });
+      });
+    });
+    describe("error path", () => {
       it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
         const invalidMethods = ["post", "patch", "put", "delete"];
         return Promise.all(
