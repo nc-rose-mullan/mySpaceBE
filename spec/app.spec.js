@@ -384,23 +384,24 @@ describe("space api", () => {
               expect(moon).to.include.all.keys([
                 "moon_id",
                 "moon_name",
-                "planet_name"
+                "planet_name",
+                "planet_au_from_sun"
               ]);
             });
           });
       });
-      it("GET - 200, sort order defaults to planet_name asc", () => {
+      it("GET - 200, sort order defaults to planet's au_from_sun asc", () => {
         return request
           .get("/api/moons")
           .expect(200)
           .then(({ body: { moons } }) => {
-            expect(moons).to.be.sortedBy("planet_name", {
+            expect(moons).to.be.sortedBy("planet_au_from_sun", {
               descending: false
             });
           });
       });
       it("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
-        const validSortBys = ["moon_name", "planet_name"];
+        const validSortBys = ["moon_name", "planet_name", "planet_au_from_sun"];
         // note to self: `/api/planets?sort_by=moon_name` goes to 500
         return Promise.all(
           validSortBys.map(sort_criteria => {
@@ -420,7 +421,7 @@ describe("space api", () => {
           .get("/api/moons?order_by=desc")
           .expect(200)
           .then(({ body: { moons } }) => {
-            expect(moons).to.be.sortedBy("planet_name", {
+            expect(moons).to.be.sortedBy("planet_au_from_sun", {
               descending: true
             });
           });

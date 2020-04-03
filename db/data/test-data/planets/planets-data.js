@@ -4,7 +4,7 @@ exports.planetsData = [
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/1200px-Mercury_in_color_-_Prockter07-edit1.jpg",
     type: "rock",
-    au_from_sun: 0.387,
+    au_from_sun: 0.772,
     mean_diameter_miles: 1000,
     mean_temp_c: 34,
     fun_fact: "Planet A is warm!"
@@ -24,7 +24,7 @@ exports.planetsData = [
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Venus-real_color.jpg/440px-Venus-real_color.jpg",
     type: "gas",
-    au_from_sun: 0.722,
+    au_from_sun: 0.378,
     mean_diameter_miles: 3000,
     mean_temp_c: -20,
     fun_fact: "PlanetB is cold!"

@@ -1,13 +1,18 @@
 const connection = require("../db/connection");
 
-exports.getMoons = (sort_by = "planet_name", order_by = "asc") => {
+exports.getMoons = (sort_by = "planet_au_from_sun", order_by = "asc") => {
   if (!["asc", "desc"].includes(order_by))
     return Promise.reject({
       status: 404,
       msg: "Value in query does not exist in database"
     });
   return connection("moons")
-    .select("moons.moon_name", "planets.planet_name", "moons.moon_id")
+    .select(
+      "moons.moon_name",
+      "planets.planet_name",
+      "moons.moon_id",
+      "planets.au_from_sun as planet_au_from_sun"
+    )
     .leftJoin("planets", "moons.planet_id", "planets.planet_id")
     .orderBy(sort_by, order_by);
 };
