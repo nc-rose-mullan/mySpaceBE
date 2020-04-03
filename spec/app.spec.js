@@ -397,6 +397,14 @@ describe.only("space api", () => {
             });
           });
       });
+      it("GET ?non_existent_key - 200 and ignores non-existent keys", () => {
+        return request
+          .get("/api/moons?non_existent_key=nothing")
+          .expect(200)
+          .then(({ body: { moons } }) => {
+            expect(moons).to.have.length(6);
+          });
+      });
     });
     describe("error path", () => {
       xit("", () => {});
