@@ -1,0 +1,71 @@
+const connection = require("../db/connection");
+// const { checkTypeExistence } = require("./types-model");
+
+exports.getMoons = () => {
+  return connection("moons")
+    .select("moons.moon_name", "planets.planet_name", "moons.moon_id")
+    .leftJoin("planets", "moons.planet_id", "planets.planet_id")
+    .orderBy("planet_name", "asc");
+  // .orderBy(sort_by, order_by)
+  // .modify(query => {
+  //   if (type) query.where({ type });
+  // });
+  // .then(planets => {
+  //   if (planets.length === 0) {
+  //     return Promise.all([planets, checkTypeExistence(type)]);
+  //   } else {
+  //     const typeExists = true;
+  //     return [planets, typeExists];
+  //   }
+  // })
+  // .then(([planets, typeExists]) => {
+  //   if (typeExists) return planets;
+  //   else
+  //     return Promise.reject({
+  //       status: 404,
+  //       msg: "Type does not exist in database"
+  //     });
+  // });
+};
+
+exports.insertPlanet = (name, type, au_from_sun, img) => {
+  const newPlanet = { name, type, au_from_sun, img };
+  return connection("planets")
+    .insert(newPlanet)
+    .returning("*")
+    .then(([addedPlanet]) => {
+      return addedPlanet;
+    });
+};
+
+exports.getSinglePlanet = planet_id => {
+  if (isNaN(+planet_id))
+    return Promise.reject({
+      status: 400,
+      msg: "Incorrect data type for id"
+    });
+  else
+    return connection("planets")
+      .first(
+        "planets.name",
+        "planets.planet_id",
+        "au_from_sun",
+        "type",
+        "img",
+        "mean_diameter_miles",
+        "fun_fact",
+        "mean_temp_c"
+      )
+      .where("planets.planet_id", planet_id)
+      .leftJoin("moons", "planets.planet_id", "moons.planet_id")
+      .count("moon_id as moon_count")
+      .groupBy("planets.planet_id")
+      .then(planet => {
+        if (!planet) {
+          return Promise.reject({
+            status: 404,
+            msg: "Planet not found under that id"
+          });
+        } else return planet;
+      });
+};

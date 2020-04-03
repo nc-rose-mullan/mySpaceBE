@@ -1,6 +1,6 @@
 exports.planetsData = [
   {
-    name: "PlanetA",
+    planet_name: "PlanetA",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/1200px-Mercury_in_color_-_Prockter07-edit1.jpg",
     type: "rock",
@@ -10,7 +10,7 @@ exports.planetsData = [
     fun_fact: "Planet A is warm!"
   },
   {
-    name: "PlanetC",
+    planet_name: "PlanetC",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/440px-The_Earth_seen_from_Apollo_17.jpg",
     type: "rock",
@@ -20,7 +20,7 @@ exports.planetsData = [
     fun_fact: "Planet C is hot!"
   },
   {
-    name: "PlanetB",
+    planet_name: "PlanetB",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Venus-real_color.jpg/440px-Venus-real_color.jpg",
     type: "gas",

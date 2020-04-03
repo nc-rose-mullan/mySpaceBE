@@ -1,6 +1,6 @@
 exports.planetsData = [
   {
-    name: "Mercury",
+    planet_name: "Mercury",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Mercury_in_color_-_Prockter07-edit1.jpg/1200px-Mercury_in_color_-_Prockter07-edit1.jpg",
     type: "rock",
@@ -11,7 +11,7 @@ exports.planetsData = [
     mean_temp_c: 167
   },
   {
-    name: "Venus",
+    planet_name: "Venus",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/Venus-real_color.jpg/440px-Venus-real_color.jpg",
     type: "rock",
@@ -22,7 +22,7 @@ exports.planetsData = [
     mean_temp_c: 464
   },
   {
-    name: "Earth",
+    planet_name: "Earth",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/440px-The_Earth_seen_from_Apollo_17.jpg",
     type: "rock",
@@ -33,7 +33,7 @@ exports.planetsData = [
     mean_temp_c: 15
   },
   {
-    name: "Mars",
+    planet_name: "Mars",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/440px-OSIRIS_Mars_true_color.jpg",
     type: "rock",
@@ -44,7 +44,7 @@ exports.planetsData = [
     mean_temp_c: -65
   },
   {
-    name: "Jupiter",
+    planet_name: "Jupiter",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Jupiter_and_its_shrunken_Great_Red_Spot.jpg/440px-Jupiter_and_its_shrunken_Great_Red_Spot.jpg",
     type: "gas",
@@ -55,7 +55,7 @@ exports.planetsData = [
     mean_temp_c: -110
   },
   {
-    name: "Saturn",
+    planet_name: "Saturn",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Saturn_during_Equinox.jpg/530px-Saturn_during_Equinox.jpg",
     type: "gas",
@@ -66,18 +66,18 @@ exports.planetsData = [
     mean_temp_c: -140
   },
   {
-    name: "Uranus",
+    planet_name: "Uranus",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Uranus2.jpg/510px-Uranus2.jpg",
     type: "gas",
     au_from_sun: 19.2,
     mean_diameter_miles: 31518,
     fun_fact:
-      "William Herschel, the astronomer who discovered Uranus, originally wanted to call it “George’s Star” after King George III of England. However, this was not a popular name outside of England. Eventually, the astronomical community officially settled on the name Uranus – the Latinized version of the Greek god of the sky, Ouranos – and the name stuck.",
+      "William Herschel, the astronomer who discovered Uranus, originally wanted to call it “George’s Star” after King George III of England. However, this was not a popular planet_name outside of England. Eventually, the astronomical community officially settled on the planet_name Uranus – the Latinized version of the Greek god of the sky, Ouranos – and the planet_name stuck.",
     mean_temp_c: -195
   },
   {
-    name: "Neptune",
+    planet_name: "Neptune",
     img:
       "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Neptune_Full.jpg/440px-Neptune_Full.jpg",
     type: "gas",

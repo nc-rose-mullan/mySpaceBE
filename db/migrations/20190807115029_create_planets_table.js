@@ -1,7 +1,7 @@
 exports.up = function(knex) {
   return knex.schema.createTable("planets", planetsTable => {
     planetsTable.increments("planet_id");
-    planetsTable.string("name").notNullable();
+    planetsTable.string("planet_name").notNullable();
     planetsTable.string("img");
     planetsTable
       .string("type")

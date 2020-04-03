@@ -7,7 +7,11 @@ describe("createRef", () => {
   });
   it("returns name-planet_id obj for single itemed array", () => {
     expect(
-      createRef([{ name: "planetA", planet_id: 1 }], "name", "planet_id")
+      createRef(
+        [{ planet_name: "planetA", planet_id: 1 }],
+        "planet_name",
+        "planet_id"
+      )
     ).to.eql({
       planetA: 1
     });
@@ -15,8 +19,11 @@ describe("createRef", () => {
   it("returns name-planet_id obj for multiple-itemed array", () => {
     expect(
       createRef(
-        [{ name: "planetA", planet_id: 2 }, { name: "planetB", planet_id: 3 }],
-        "name",
+        [
+          { planet_name: "planetA", planet_id: 2 },
+          { planet_name: "planetB", planet_id: 3 }
+        ],
+        "planet_name",
         "planet_id"
       )
     ).to.eql({
@@ -28,30 +35,30 @@ describe("createRef", () => {
 
 describe("formatData", () => {
   it("returns formatted array when passed arr of single obj", () => {
-    const moonInput = [{ name: "moonA", orbits: "planetA" }];
+    const moonInput = [{ moon_name: "moonA", orbits: "planetA" }];
     const refObj = { planetA: 1 };
     const keyToReplace = "orbits";
     const newKey = "planet_id";
     expect(formatData(moonInput, refObj, keyToReplace, newKey)).to.eql([
-      { name: "moonA", planet_id: 1 }
+      { moon_name: "moonA", planet_id: 1 }
     ]);
   });
   it("returns formatted array when passed arr of multiple objs", () => {
     const moonInput = [
-      { name: "moonA", orbits: "planetA" },
-      { name: "moonB", orbits: "planetB" }
+      { moon_name: "moonA", orbits: "planetA" },
+      { moon_name: "moonB", orbits: "planetB" }
     ];
     const refObj = { planetA: 1, planetB: 2 };
     const keyToReplace = "orbits";
     const newKey = "planet_id";
     expect(formatData(moonInput, refObj, keyToReplace, newKey)).to.eql([
-      { name: "moonA", planet_id: 1 },
-      { name: "moonB", planet_id: 2 }
+      { moon_name: "moonA", planet_id: 1 },
+      { moon_name: "moonB", planet_id: 2 }
     ]);
   });
   it("returns formatted array when passed arr of multiple objs", () => {
-    const moonInput = [{ name: "moonA", orbits: "planetA" }];
-    const moonInputCopy = [{ name: "moonA", orbits: "planetA" }];
+    const moonInput = [{ moon_name: "moonA", orbits: "planetA" }];
+    const moonInputCopy = [{ moon_name: "moonA", orbits: "planetA" }];
     const refObj = { planetA: 1 };
     const keyToReplace = "orbits";
     const newKey = "planet_id";

@@ -58,7 +58,7 @@ describe.only("space api", () => {
             planets.forEach(planet => {
               expect(planet).to.include.all.keys([
                 "planet_id",
-                "name",
+                "planet_name",
                 "type",
                 "au_from_sun"
               ]);
@@ -72,8 +72,9 @@ describe.only("space api", () => {
           .then(({ body: { planets } }) => {
             planets.forEach(planet => {
               expect(planet).to.include.any.keys(["moon_count"]);
-              if (planet.name === "planetB")
-                expect(planet.moon_count).to.equal(2);
+              if (planet.planet_name === "PlanetB") {
+                expect(+planet.moon_count).to.equal(4);
+              }
             });
           });
       });
@@ -88,7 +89,7 @@ describe.only("space api", () => {
           });
       });
       it("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
-        const validSortBys = ["name", "moon_count"];
+        const validSortBys = ["planet_name", "moon_count"];
         return Promise.all(
           validSortBys.map(sort_criteria => {
             return request
@@ -138,7 +139,7 @@ describe.only("space api", () => {
       });
       it("POST - 201, returns new planet with id", () => {
         const newPlanet = {
-          name: "planetD",
+          planet_name: "planetD",
           type: "gas",
           au_from_sun: 0.6
         };
@@ -150,7 +151,7 @@ describe.only("space api", () => {
             expect(planet.planet_id).to.eql(4);
             expect(planet).to.include.all.keys([
               "planet_id",
-              "name",
+              "planet_name",
               "type",
               "au_from_sun"
             ]);
@@ -158,7 +159,7 @@ describe.only("space api", () => {
       });
       it("POST 201 - ignore extra keys in request", () => {
         const newPlanet = {
-          name: "planetD",
+          planet_name: "planetD",
           type: "gas",
           au_from_sun: 0.6,
           non_existent_key: "iShouldntBeHere"
@@ -171,7 +172,7 @@ describe.only("space api", () => {
             expect(planet.planet_id).to.eql(4);
             expect(planet).to.include.all.keys([
               "planet_id",
-              "name",
+              "planet_name",
               "type",
               "au_from_sun"
             ]);
@@ -208,11 +209,11 @@ describe.only("space api", () => {
           });
       });
       it("POST - 400 when missing necessary keys from post req", () => {
-        const vitalKeys = ["au_from_sun", "name", "type"];
+        const vitalKeys = ["au_from_sun", "planet_name", "type"];
         return Promise.all(
           vitalKeys.map(key => {
             const newPlanet = {
-              name: "planetD",
+              planet_name: "planetD",
               type: "gas",
               au_from_sun: 0.6
             };
@@ -231,7 +232,7 @@ describe.only("space api", () => {
       });
       it("POST - 400 when passed incorrect datatypes in post req", () => {
         const newPlanet = {
-          name: "planetD",
+          planet_name: "planetD",
           type: "gas",
           au_from_sun: "iShouldBeANumber"
         };
@@ -247,7 +248,7 @@ describe.only("space api", () => {
       });
       it("POST - 404 when passed non-existent type", () => {
         const newPlanet = {
-          name: "planetD",
+          planet_name: "planetD",
           type: "plasma",
           au_from_sun: 1
         };
@@ -261,7 +262,7 @@ describe.only("space api", () => {
       });
       it("POST - 422 when passed number too large", () => {
         const newPlanet = {
-          name: "planetD",
+          planet_name: "planetD",
           type: "rock",
           au_from_sun: 9999999999
         };
@@ -298,7 +299,7 @@ describe.only("space api", () => {
           .then(({ body: { planet } }) => {
             expect(planet.planet_id).to.equal(3);
             expect(planet).to.have.keys([
-              "name",
+              "planet_name",
               "planet_id",
               "type",
               "au_from_sun",
@@ -308,7 +309,7 @@ describe.only("space api", () => {
               "fun_fact",
               "mean_temp_c"
             ]);
-            expect(+planet.moon_count).to.equal(3);
+            expect(+planet.moon_count).to.equal(4);
           });
       });
     });
@@ -341,6 +342,39 @@ describe.only("space api", () => {
           })
         );
       });
+    });
+  });
+  describe("/api/moons", () => {
+    describe("success path", () => {
+      it("GET - 200, returns array of planet objects", () => {
+        return request
+          .get("/api/moons")
+          .expect(200)
+          .then(({ body: { moons } }) => {
+            expect(moons).to.have.length(6);
+            moons.forEach(moon => {
+              expect(moon).to.include.all.keys([
+                "moon_id",
+                "moon_name",
+                "planet_name"
+              ]);
+            });
+          });
+      });
+      it("GET - 200, sort order defaults to planet_name asc", () => {
+        return request
+          .get("/api/moons")
+          .expect(200)
+          .then(({ body: { moons } }) => {
+            console.log(moons);
+            expect(moons).to.be.sortedBy("planet_name", {
+              descending: false
+            });
+          });
+      });
+    });
+    describe("error path", () => {
+      xit("", () => {});
     });
   });
 });
