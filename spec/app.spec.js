@@ -10,7 +10,7 @@ const { expect } = chai;
 chai.use(chaiSorted);
 const request = supertest(app);
 
-describe.only("space api", () => {
+describe("space api", () => {
   beforeEach(() => connection.seed.run());
   after(() => connection.destroy());
   describe("/api", () => {
@@ -344,7 +344,7 @@ describe.only("space api", () => {
       });
     });
   });
-  describe.only("/api/moons", () => {
+  describe("/api/moons", () => {
     describe("success path", () => {
       it("GET - 200, returns array of planet objects", () => {
         return request
@@ -427,10 +427,18 @@ describe.only("space api", () => {
             );
           });
       });
+      it("PATCH DELETE PUT POST /api - 405: method not allowed", () => {
+        const invalidMethods = ["post", "patch", "put", "delete"];
+        return Promise.all(
+          invalidMethods.map(method => {
+            return request[method]("/api/moons")
+              .expect(405)
+              .then(({ body }) => {
+                expect(body.msg).to.equal("Method not allowed");
+              });
+          })
+        );
+      });
     });
   });
 });
-
-// describe('checkExistence models', () => {
-
-// })

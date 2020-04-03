@@ -1,5 +1,4 @@
 const connection = require("../db/connection");
-// const { checkTypeExistence } = require("./types-model");
 
 exports.getMoons = (sort_by = "planet_name", order_by = "asc") => {
   if (!["asc", "desc"].includes(order_by))
@@ -11,26 +10,6 @@ exports.getMoons = (sort_by = "planet_name", order_by = "asc") => {
     .select("moons.moon_name", "planets.planet_name", "moons.moon_id")
     .leftJoin("planets", "moons.planet_id", "planets.planet_id")
     .orderBy(sort_by, order_by);
-  // .orderBy(sort_by, order_by)
-  // .modify(query => {
-  //   if (type) query.where({ type });
-  // });
-  // .then(planets => {
-  //   if (planets.length === 0) {
-  //     return Promise.all([planets, checkTypeExistence(type)]);
-  //   } else {
-  //     const typeExists = true;
-  //     return [planets, typeExists];
-  //   }
-  // })
-  // .then(([planets, typeExists]) => {
-  //   if (typeExists) return planets;
-  //   else
-  //     return Promise.reject({
-  //       status: 404,
-  //       msg: "Type does not exist in database"
-  //     });
-  // });
 };
 
 exports.insertPlanet = (name, type, au_from_sun, img) => {
