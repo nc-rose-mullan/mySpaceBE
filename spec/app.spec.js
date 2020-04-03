@@ -103,7 +103,7 @@ describe.only("space api", () => {
           })
         );
       });
-      it("GET ?order_by - 200 and asc results when passed asc to order_by query", () => {
+      it("GET ?order_by - 200 and desc results when passed desc to order_by query", () => {
         return request
           .get("/api/planets?order_by=desc")
           .expect(200)
@@ -344,7 +344,7 @@ describe.only("space api", () => {
       });
     });
   });
-  describe("/api/moons", () => {
+  describe.only("/api/moons", () => {
     describe("success path", () => {
       it("GET - 200, returns array of planet objects", () => {
         return request
@@ -366,9 +366,34 @@ describe.only("space api", () => {
           .get("/api/moons")
           .expect(200)
           .then(({ body: { moons } }) => {
-            console.log(moons);
             expect(moons).to.be.sortedBy("planet_name", {
               descending: false
+            });
+          });
+      });
+      it("GET ?sort_by - 200 when passed valid sort_by criteria", () => {
+        const validSortBys = ["moon_name", "planet_name"];
+        // note to self: `/api/planets?sort_by=moon_name` goes to 500
+        return Promise.all(
+          validSortBys.map(sort_criteria => {
+            return request
+              .get(`/api/moons?sort_by=${sort_criteria}`)
+              .expect(200)
+              .then(({ body: { moons } }) => {
+                expect(moons).to.be.sortedBy(sort_criteria, {
+                  descending: false
+                });
+              });
+          })
+        );
+      });
+      it("GET ?order_by - 200 and desc results when passed desc to order_by query", () => {
+        return request
+          .get("/api/moons?order_by=desc")
+          .expect(200)
+          .then(({ body: { moons } }) => {
+            expect(moons).to.be.sortedBy("planet_name", {
+              descending: true
             });
           });
       });

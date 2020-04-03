@@ -5,7 +5,10 @@ const {
 } = require("../models/moons-model");
 
 exports.fetchMoons = (req, res, next) => {
-  getMoons().then(moons => {
+  const {
+    query: { sort_by, order_by }
+  } = req;
+  getMoons(sort_by, order_by).then(moons => {
     res.status(200).send({ moons });
   });
   // .catch(next);

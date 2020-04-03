@@ -1,11 +1,11 @@
 const connection = require("../db/connection");
 // const { checkTypeExistence } = require("./types-model");
 
-exports.getMoons = () => {
+exports.getMoons = (sort_by = "planet_name", order_by = "asc") => {
   return connection("moons")
     .select("moons.moon_name", "planets.planet_name", "moons.moon_id")
     .leftJoin("planets", "moons.planet_id", "planets.planet_id")
-    .orderBy("planet_name", "asc");
+    .orderBy(sort_by, order_by);
   // .orderBy(sort_by, order_by)
   // .modify(query => {
   //   if (type) query.where({ type });
