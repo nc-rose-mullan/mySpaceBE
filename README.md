@@ -7,6 +7,22 @@ This is an express server with a psql database created for the routing and posti
 - The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api) https://space-facts.herokuapp.com/api. It is set up to automatically deploy based on any pushes to master.
 - The Heroku app is owned by the northcoders Heroku account.
 
+## Knexfile update
+When seeding production you may experience an error making reference to `self signed certificate`. If this is the case, ensure you have updated you knexfile so that the production config object looks like the following:
+
+```js
+...
+ production: {
+    connection: {
+      connectionString: DB_URL,
+      ssl: {
+        rejectUnauthorized: false,
+      },
+    },
+  },
+  ...
+```
+
 ## Endpoints
 
 The endpoints serve up the following:
