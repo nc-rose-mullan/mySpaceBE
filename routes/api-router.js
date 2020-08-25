@@ -1,5 +1,6 @@
 const express = require("express");
 const planetsRouter = require("../routes/planets-router.js");
+const moonsRouter = require("../routes/moons-router.js");
 const { fetchEndpoints } = require("../controllers/api-controller");
 const { handleInvalidMethod } = require("../errors/index");
 
@@ -11,5 +12,5 @@ apiRouter
   .all(handleInvalidMethod);
 
 apiRouter.use("/planets", planetsRouter);
-
+apiRouter.use("/moons", moonsRouter);
 module.exports = apiRouter;

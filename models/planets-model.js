@@ -8,7 +8,7 @@ exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
       msg: "Value in query does not exist in database"
     });
   return connection("planets")
-    .select("planets.name", "planets.planet_id", "au_from_sun", "type")
+    .select("planets.planet_name", "planets.planet_id", "au_from_sun", "type")
     .leftJoin("moons", "planets.planet_id", "moons.planet_id")
     .count("moon_id as moon_count")
     .groupBy("planets.planet_id")
@@ -34,8 +34,8 @@ exports.getPlanets = (sort_by = "au_from_sun", order_by = "asc", type) => {
     });
 };
 
-exports.insertPlanet = (name, type, au_from_sun, img) => {
-  const newPlanet = { name, type, au_from_sun, img };
+exports.insertPlanet = (planet_name, type, au_from_sun, img) => {
+  const newPlanet = { planet_name, type, au_from_sun, img };
   return connection("planets")
     .insert(newPlanet)
     .returning("*")
@@ -53,7 +53,7 @@ exports.getSinglePlanet = planet_id => {
   else
     return connection("planets")
       .first(
-        "planets.name",
+        "planets.planet_name",
         "planets.planet_id",
         "au_from_sun",
         "type",

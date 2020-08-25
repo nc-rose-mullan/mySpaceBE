@@ -16,7 +16,7 @@ exports.seed = connection => {
         .returning("*");
     })
     .then(planetsRows => {
-      const planetsRef = createRef(planetsRows, "name", "planet_id");
+      const planetsRef = createRef(planetsRows, "planet_name", "planet_id");
       const formattedMoons = formatData(
         moonsData,
         planetsRef,

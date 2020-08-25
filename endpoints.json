@@ -3,20 +3,20 @@
     "api/planets": {
       "GET": {
         "acceptableQueries": {
-          "sort_by": ["au_from_sun", "name", "moon_count"],
+          "sort_by": ["au_from_sun", "planet_name", "moon_count"],
           "order_by": ["asc", "desc"],
           "type": ["rock", "gas"]
         },
         "exampleResponse": {
           "planets": [
             {
-              "name": "Mercury",
+              "planet_name": "Mercury",
               "planet_id": 1,
               "au_from_sun": "0.39",
               "moon_count": "0"
             },
             {
-              "name": "Venus",
+              "planet_name": "Venus",
               "planet_id": 2,
               "au_from_sun": "0.72",
               "type": "rock",
@@ -27,14 +27,14 @@
       },
       "POST": {
         "exampleRequest": {
-          "name": "Gallifrey",
+          "planet_name": "Gallifrey",
           "au_from_sun": 7.5,
           "type": "rock"
         },
         "exampleResponse": {
           "planet": {
             "planet_id": 9,
-            "name": "Gallifrey",
+            "planet_name": "Gallifrey",
             "img": null,
             "type": "rock",
             "au_from_sun": "7.5"
@@ -46,7 +46,7 @@
       "GET": {
         "exampleResponse": {
           "planet": {
-            "name": "Earth",
+            "planet_name": "Earth",
             "planet_id": 3,
             "au_from_sun": "1.00",
             "type": "rock",
@@ -60,6 +60,28 @@
       },
       "DELETE": {
         "status": "work in progress"
+      }
+    },
+    "api/moons": {
+      "GET": {
+        "acceptableQueries": {
+          "sort_by": ["moon_name", "planet_name"],
+          "order_by": ["asc", "desc"]
+        },
+        "exampleResponse": {
+          "moons": [
+            {
+              "moon_name": "The Moon",
+              "planet_name": "Earth",
+              "moon_id": 1
+            },
+            {
+              "moon_name": "Phobos",
+              "planet_name": "Mars",
+              "moon_id": 2
+            }
+          ]
+        }
       }
     }
   }
