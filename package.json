@@ -10,7 +10,7 @@
     "migrate-rollback": "knex migrate:rollback",
     "seed": "knex seed:run",
     "listen": "nodemon listen.js",
-    "seed:prod": "NODE_ENV=production DB_URL=$(heroku config:get DATABASE_URL) knex seed:run",
+    "seed:prod": "NODE_ENV=production DB_URL=$(heroku config:get DATABASE_URL -a space-facts) knex seed:run",
     "migrate-latest:prod": "NODE_ENV=production DB_URL=$(heroku config:get DATABASE_URL) knex migrate:latest",
     "migrate-rollback:prod": "NODE_ENV=production DB_URL=$(heroku config:get DATABASE_URL) knex migrate:rollback",
     "start": "node listen.js"
@@ -21,13 +21,13 @@
     "chai-sorted": "^0.2.0",
     "cors": "^2.8.5",
     "express": "^4.17.1",
-    "knex": "^0.19.1",
-    "pg": "^7.12.0"
+    "knex": "^0.21.5",
+    "pg": "^8.3.2"
   },
   "devDependencies": {
     "chai": "^4.2.0",
-    "mocha": "^6.2.0",
-    "nodemon": "^1.19.1",
+    "mocha": "^6.2.3",
+    "nodemon": "^1.19.4",
     "supertest": "^4.0.2"
   }
 }
