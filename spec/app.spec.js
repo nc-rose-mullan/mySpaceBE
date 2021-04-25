@@ -485,20 +485,32 @@ describe('space api', () => {
       });
     });
   });
-});
-describe('/api/users/:username', () => {
-  describe('success path', () => {
-    it('GET - 200, returns the requested user ', () => {
-      return request
-        .get('/api/users/Brian Cox')
-        .expect(200)
-        .then(({ body: { user } }) => {
-          expect(user).to.eql({
-            username: 'Brian Cox',
-            avatar_url:
-              'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
+  describe('/api/users/:username', () => {
+    describe('success path', () => {
+      it('GET - 200, returns the requested user ', () => {
+        return request
+          .get('/api/users/Brian Cox')
+          .expect(200)
+          .then(({ body: { user } }) => {
+            expect(user).to.eql({
+              username: 'Brian Cox',
+              avatar_url:
+                'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
+            });
           });
-        });
+      });
+    });
+    describe('error path', () => {
+      it('GET non-existent username - 404, not found', () => {
+        return request
+          .get('/api/users/Not a username')
+          .expect(404)
+          .then(({ body }) => {
+            expect(body.msg).to.equal(
+              'Not found: Username is not in the database'
+            );
+          });
+      });
     });
   });
 });
