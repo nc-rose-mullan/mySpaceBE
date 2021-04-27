@@ -17,15 +17,20 @@ exports.getSingleUser = (username) =>
     });
 
 exports.incrementUsersStars = (username, increment) =>
-  connection('users')
-    .where({ username })
-    .increment('stars', increment)
-    .returning('*')
-    .then(([user]) => {
-      if (!user)
-        return Promise.reject({
-          status: 404,
-          msg: 'Username is not in the database',
-        });
-      return user;
-    });
+  increment || increment === 0
+    ? connection('users')
+        .where({ username })
+        .increment('stars', increment)
+        .returning('*')
+        .then(([user]) => {
+          if (!user)
+            return Promise.reject({
+              status: 404,
+              msg: 'Username is not in the database',
+            });
+          return user;
+        })
+    : Promise.reject({
+        status: 400,
+        msg: 'inc_stars not provided',
+      });

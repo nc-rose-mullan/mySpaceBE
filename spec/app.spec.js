@@ -518,6 +518,20 @@ describe('space api', () => {
             });
           });
       });
+      it('PATCH - 200, user is unchanged when inc_stars is 0', () => {
+        return request
+          .patch('/api/users/Brian Cox')
+          .send({ inc_stars: 0 })
+          .expect(200)
+          .then(({ body: { user } }) => {
+            expect(user).to.eql({
+              username: 'Brian Cox',
+              avatar_url:
+                'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
+              stars: 2,
+            });
+          });
+      });
     });
     describe('error path', () => {
       it('GET non-existent username - 404, not found', () => {
@@ -527,6 +541,37 @@ describe('space api', () => {
           .then(({ body }) => {
             expect(body.msg).to.equal(
               'Not found: Username is not in the database'
+            );
+          });
+      });
+      it('PATCH non-existent username - 404, not found', () => {
+        return request
+          .patch('/api/users/Not a username')
+          .send({ inc_stars: 1 })
+          .expect(404)
+          .then(({ body }) => {
+            expect(body.msg).to.equal(
+              'Not found: Username is not in the database'
+            );
+          });
+      });
+      it('PATCH no inc_stars on body - 400, bad request', () => {
+        return request
+          .patch('/api/users/Brian Cox')
+          .send({})
+          .expect(400)
+          .then(({ body }) => {
+            expect(body.msg).to.equal('Bad request: inc_stars not provided');
+          });
+      });
+      it('PATCH non-integer inc_stars - 400, bad request', () => {
+        return request
+          .patch('/api/users/Brian Cox')
+          .send({ inc_stars: 'not a number' })
+          .expect(400)
+          .then(({ body }) => {
+            expect(body.msg).to.equal(
+              'Bad request: Invalid datatype in post request'
             );
           });
       });
