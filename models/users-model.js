@@ -15,3 +15,17 @@ exports.getSingleUser = (username) =>
         });
       return user;
     });
+
+exports.incrementUsersStars = (username, increment) =>
+  connection('users')
+    .where({ username })
+    .increment('stars', increment)
+    .returning('*')
+    .then(([user]) => {
+      if (!user)
+        return Promise.reject({
+          status: 404,
+          msg: 'Username is not in the database',
+        });
+      return user;
+    });

@@ -491,7 +491,7 @@ describe('space api', () => {
   });
   describe('/api/users/:username', () => {
     describe('success path', () => {
-      it('GET - 200, returns the requested user ', () => {
+      it('GET - 200, returns the requested user', () => {
         return request
           .get('/api/users/Brian Cox')
           .expect(200)
@@ -501,6 +501,20 @@ describe('space api', () => {
               avatar_url:
                 'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
               stars: 2,
+            });
+          });
+      });
+      it('PATCH - 200, increments the requested users stars', () => {
+        return request
+          .patch('/api/users/Brian Cox')
+          .send({ inc_stars: 1 })
+          .expect(200)
+          .then(({ body: { user } }) => {
+            expect(user).to.eql({
+              username: 'Brian Cox',
+              avatar_url:
+                'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
+              stars: 3,
             });
           });
       });
