@@ -477,9 +477,13 @@ describe('space api', () => {
           .get('/api/users')
           .expect(200)
           .then(({ body: { users } }) => {
-            expect(users).to.have.length(2);
+            expect(users).to.have.length(3);
             users.forEach((user) => {
-              expect(user).to.include.all.keys(['username', 'avatar_url']);
+              expect(user).to.include.all.keys([
+                'username',
+                'avatar_url',
+                'stars',
+              ]);
             });
           });
       });
@@ -496,6 +500,7 @@ describe('space api', () => {
               username: 'Brian Cox',
               avatar_url:
                 'https://c.files.bbci.co.uk/37B6/production/_110026241_mediaitem110026240.jpg',
+              stars: 2,
             });
           });
       });
