@@ -1,6 +1,7 @@
 const connection = require('../db/connection');
 
-exports.getUsers = () => connection('users').select('*');
+exports.getUsers = () =>
+  connection('users').select('*').orderBy('username', 'asc');
 
 exports.getSingleUser = (username) =>
   connection('users')
