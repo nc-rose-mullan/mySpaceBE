@@ -577,4 +577,34 @@ describe('space api', () => {
       });
     });
   });
+  describe('/api/reset', () => {
+    describe('success path', () => {
+      it('POST - 200, responds with a success message', () => {
+        return request
+          .post('/api/reset')
+          .expect(200)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal('db seeded ok');
+          });
+      });
+      it('POST - 200, data is reset', () => {
+        let testPlanet;
+        return connection('planets')
+          .insert({ planet_name: 'test planet', type: 'gas', au_from_sun: 1 })
+          .returning('*')
+          .then(([insertedPlanet]) => {
+            testPlanet = insertedPlanet;
+            return request.post('/api/reset').expect(200);
+          })
+          .then(() => {
+            return connection('planets')
+              .first('*')
+              .where({ planet_id: testPlanet.planet_id });
+          })
+          .then((removedPlanet) => {
+            expect(removedPlanet).to.equal(undefined);
+          });
+      });
+    });
+  });
 });
