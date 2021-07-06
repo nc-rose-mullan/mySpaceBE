@@ -577,4 +577,16 @@ describe('space api', () => {
       });
     });
   });
+  describe('/api/reset', () => {
+    describe('success path', () => {
+      it('POST - 200, responds with a success message', () => {
+        return request
+          .post('/api/reset')
+          .expect(200)
+          .then(({ body: { msg } }) => {
+            expect(msg).to.equal('db seeded ok');
+          });
+      });
+    });
+  });
 });
