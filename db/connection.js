@@ -12,6 +12,9 @@ const config =
         seeds: {
           directory: `${__dirname}/seeds`,
         },
+        migrations: {
+          directory: `${__dirname}/migrations`,
+        },
       }
     : require('../knexfile.js');
 
