@@ -1,8 +1,8 @@
 exports.usersData = [
   {
-    username: 'Neil Degrasse Tyson',
+    username: 'Michio Kaku',
     avatar_url:
-      'https://media.vanityfair.com/photos/5d3b6a5851f53e00095c6b6c/4:3/w_1365,h_1024,c_limit/neil-degrasse-tyson-museum-allegations.jpg',
+      'https://en.wikipedia.org/wiki/Michio_Kaku#/media/File:Michio_Kaku_Presentation.jpg',
     stars: 1,
   },
   {
