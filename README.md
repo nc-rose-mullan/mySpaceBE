@@ -5,9 +5,16 @@ This is an express server with a psql database created for the routing and posti
 ## Hosting
 
 - The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api) https://space-facts.herokuapp.com/api. It is set up to automatically deploy based on any pushes to master.
-- The Heroku app is owned by the northcoders Heroku account.
+- The Heroku app is owned by the northcoders-dev Heroku account.
+- The Database is hosted on elephantSQL under the same account.
+
+## Seeding prod
+
+- If you need to seed production add a `production.env` file and add DATABASE_URL=<url_from_elephant_sql>
+- Run the `seed:prod` script
 
 ## Knexfile update
+
 When seeding production you may experience an error making reference to `self signed certificate`. If this is the case, ensure you have updated you knexfile so that the production config object looks like the following:
 
 ```js
