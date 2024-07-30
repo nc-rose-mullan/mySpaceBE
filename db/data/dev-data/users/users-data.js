@@ -2,7 +2,7 @@ exports.usersData = [
   {
     username: 'Michio Kaku',
     avatar_url:
-      'https://wp-assets.futurism.com/2018/02/Michio-Kaku-speaking-on-Big-Think.jpg',
+      'https://observer.com/wp-content/uploads/sites/2/2023/08/GettyImages-1442081060.jpg',
     stars: 1,
   },
   {
