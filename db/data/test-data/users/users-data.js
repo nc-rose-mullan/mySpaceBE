@@ -2,7 +2,7 @@ exports.usersData = [
   {
     username: 'Michio Kaku',
     avatar_url:
-      'https://en.wikipedia.org/wiki/Michio_Kaku#/media/File:Michio_Kaku_Presentation.jpg',
+      'https://observer.com/wp-content/uploads/sites/2/2023/08/GettyImages-1442081060.jpg',
     stars: 1,
   },
   {
