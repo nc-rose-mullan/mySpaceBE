@@ -1,5 +1,5 @@
-require('dotenv').config({ path: `${__dirname}/${NODE_ENV}.env` });
 const { NODE_ENV = 'development', DATABASE_URL } = process.env;
+require('dotenv').config({ path: `${__dirname}/${NODE_ENV}.env` });
 
 const isProduction = NODE_ENV === 'production';
 const isLocal =
