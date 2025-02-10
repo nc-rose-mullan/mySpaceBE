@@ -1,5 +1,5 @@
 require('dotenv').config({
-  path: `${__dirname}/../${process.env.NODE_ENV}.env`,
+  path: `${__dirname}/../.env.${process.env.NODE_ENV}`,
 });
 const knex = require('knex');
 
