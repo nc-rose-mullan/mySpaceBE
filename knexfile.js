@@ -1,26 +1,23 @@
-const { NODE_ENV = 'dev' } = process.env;
 require('dotenv').config({ path: `${__dirname}/${NODE_ENV}.env` });
+const { NODE_ENV = 'development', DATABASE_URL } = process.env;
 
-const { DATABASE_URL } = process.env;
+const isProduction = NODE_ENV === 'production';
+const isLocal =
+  DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1');
 
 const dbConfig = {
   client: 'pg',
-  connection: {
-    database: NODE_ENV === 'test' ? 'space_facts_test' : 'space_facts',
-  },
-  migrations: {
-    directory: './db/migrations',
-  },
-  seeds: {
-    directory: './db/seeds',
-  },
+  connection: isProduction
+    ? {
+        connectionString: DATABASE_URL,
+        ssl: isLocal ? false : { rejectUnauthorized: false },
+      }
+    : {
+        connectionString: DATABASE_URL,
+        ssl: false,
+      },
+  migrations: { directory: './db/migrations' },
+  seeds: { directory: './db/seeds' },
 };
-
-if (NODE_ENV === 'production') {
-  dbConfig.connection = {
-    connectionString: DATABASE_URL,
-    ssl: { rejectUnauthorized: false },
-  };
-}
 
 module.exports = dbConfig;

@@ -1,5 +1,15 @@
-const ENV = process.env.NODE_ENV || 'development';
+require('dotenv').config({
+  path: `${__dirname}/../${process.env.NODE_ENV}.env`,
+});
 const knex = require('knex');
+
+const ENV = process.env.NODE_ENV || 'development';
+
+if (!process.env.DATABASE_URL && ENV === 'production') {
+  throw new Error(
+    '❌ DATABASE_URL is missing. Check your Render environment variables.'
+  );
+}
 
 const config =
   ENV === 'production'
