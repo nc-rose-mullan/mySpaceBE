@@ -19,6 +19,7 @@ const dbConfig = {
 if (NODE_ENV === 'production') {
   dbConfig.connection = {
     connectionString: DATABASE_URL,
+    ssl: { rejectUnauthorized: false },
   };
 }
 
