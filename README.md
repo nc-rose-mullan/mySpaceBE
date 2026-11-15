@@ -2,33 +2,18 @@
 
 This is an express server with a psql database created for the routing and posting lectures.
 
-## Hosting
+## Running locally
 
-- The express server is hosted on Heroku [here](https://space-facts.herokuapp.com/api) https://space-facts.herokuapp.com/api. It is set up to automatically deploy based on any pushes to master.
-- The Heroku app is owned by the northcoders-dev Heroku account.
-- The Database is hosted on elephantSQL under the same account.
+Requires Node and a running local PostgreSQL.
 
-## Seeding prod
-
-- If you need to seed production add a `production.env` file and add DATABASE_URL=<url_from_elephant_sql>
-- Run the `seed:prod` script
-
-## Knexfile update
-
-When seeding production you may experience an error making reference to `self signed certificate`. If this is the case, ensure you have updated you knexfile so that the production config object looks like the following:
-
-```js
-...
- production: {
-    connection: {
-      connectionString: DB_URL,
-      ssl: {
-        rejectUnauthorized: false,
-      },
-    },
-  },
-  ...
-```
+1. Install dependencies: `npm install`
+2. Create two env files in the project root (they are gitignored):
+   - `.env.development` containing `DATABASE_URL=postgres://localhost:5432/space_db`
+   - `.env.test` containing `DATABASE_URL=postgres://localhost:5432/space_db_test`
+3. Create the databases: `npm run setup-dbs`
+4. Seed the dev database: `npm run seed`
+5. Start the server: `npm start` (or `npm run listen` for nodemon). It runs on http://localhost:9090/api
+6. Run the tests: `npm test` (the test DB is reseeded before each test)
 
 ## Endpoints
 
@@ -45,7 +30,7 @@ The endpoints serve up the following:
 
 ```json
 {
-  "sort_by": ["au_from_sun", "name", "moon_count"],
+  "sort_by": ["au_from_sun", "planet_name", "moon_count"],
   "order_by": ["asc", "desc"],
   "type": ["rock", "gas"]
 }
@@ -57,7 +42,7 @@ The endpoints serve up the following:
 {
   "planets": [
     {
-      "name": "Mercury",
+      "planet_name": "Mercury",
       "planet_id": 1,
       "au_from_sun": "0.39",
       "type": "rock",
@@ -74,7 +59,7 @@ The endpoints serve up the following:
 
 | key                 | required?    | datatype                                                          |
 | ------------------- | ------------ | ----------------------------------------------------------------- |
-| name                | REQUIRED     | string                                                            |
+| planet_name         | REQUIRED     | string                                                            |
 | au_from_sun         | REQUIRED     | number (**must be a small number**, ideally < 99, can be decimal) |
 | type                | REQUIRED     | string (**must be either 'rock' or 'gas'**)                       |
 | img                 | not required | string                                                            |
@@ -86,7 +71,7 @@ The endpoints serve up the following:
 
 ```json
 {
-  "name": "Gallifrey",
+  "planet_name": "Gallifrey",
   "au_from_sun": 7.5,
   "type": "rock"
 },
@@ -98,7 +83,7 @@ The endpoints serve up the following:
 {
   "planet": {
     "planet_id": 9,
-    "name": "Gallifrey",
+    "planet_name": "Gallifrey",
     "img": null,
     "type": "rock",
     "au_from_sun": "7.5",
@@ -117,7 +102,7 @@ The endpoints serve up the following:
 ```json
 {
   "planet": {
-    "name": "Mercury",
+    "planet_name": "Mercury",
     "planet_id": 1,
     "au_from_sun": "0.39",
     "type": "rock",

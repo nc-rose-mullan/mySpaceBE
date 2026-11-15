@@ -1,22 +1,18 @@
-const { NODE_ENV = 'development', DATABASE_URL } = process.env;
+const ENV = process.env.NODE_ENV || 'development';
 
-const isProduction = NODE_ENV === 'production';
-const isLocal =
-  DATABASE_URL.includes('localhost') || DATABASE_URL.includes('127.0.0.1');
+require('dotenv').config({ path: `${__dirname}/.env.${ENV}` });
 
-const dbConfig = {
+const { DATABASE_URL } = process.env;
+
+if (!DATABASE_URL) {
+  throw new Error(
+    `❌ DATABASE_URL is missing. Add it to .env.${ENV} (see README).`
+  );
+}
+
+module.exports = {
   client: 'pg',
-  connection: isProduction
-    ? {
-        connectionString: DATABASE_URL,
-        ssl: isLocal ? false : { rejectUnauthorized: false },
-      }
-    : {
-        connectionString: DATABASE_URL,
-        ssl: false,
-      },
-  migrations: { directory: './db/migrations' },
-  seeds: { directory: './db/seeds' },
+  connection: DATABASE_URL,
+  migrations: { directory: `${__dirname}/db/migrations` },
+  seeds: { directory: `${__dirname}/db/seeds` },
 };
-
-module.exports = dbConfig;
