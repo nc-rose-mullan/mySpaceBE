@@ -10,7 +10,8 @@
     "migrate-rollback": "knex migrate:rollback",
     "seed": "knex seed:run",
     "listen": "nodemon listen.js",
-    "start": "node listen.js"
+    "start": "node listen.js",
+    "seed:prod": "NODE_ENV=production knex seed:run"
   },
   "author": "",
   "license": "ISC",

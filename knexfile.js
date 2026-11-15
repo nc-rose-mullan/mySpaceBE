@@ -10,9 +10,15 @@ if (!DATABASE_URL) {
   );
 }
 
+const isLocal = /localhost|127\.0\.0\.1/.test(DATABASE_URL);
+
 module.exports = {
   client: 'pg',
-  connection: DATABASE_URL,
+  connection: {
+    connectionString: DATABASE_URL,
+    // hosted databases (e.g. Neon) require SSL; local Postgres doesn't
+    ssl: isLocal ? false : { rejectUnauthorized: false },
+  },
   migrations: { directory: `${__dirname}/db/migrations` },
   seeds: { directory: `${__dirname}/db/seeds` },
 };

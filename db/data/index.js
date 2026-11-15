@@ -6,7 +6,8 @@ const ENV = process.env.NODE_ENV || "development";
 const dataRef = {
   test: testData,
   dev: devData,
-  development: devData
+  development: devData,
+  production: devData
 };
 
 module.exports = dataRef[ENV];

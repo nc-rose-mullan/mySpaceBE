@@ -15,6 +15,15 @@ Requires Node and a running local PostgreSQL.
 5. Start the server: `npm start` (or `npm run listen` for nodemon). It runs on http://localhost:9090/api
 6. Run the tests: `npm test` (the test DB is reseeded before each test)
 
+## Hosting
+
+Hosted with the server on [Render](https://render.com) and the database on [Neon](https://neon.tech).
+
+1. Create a Neon database and copy its connection string.
+2. Add a `.env.production` file containing `DATABASE_URL=<neon connection string>`, then run `npm run seed:prod` (this runs the migrations and seeds the dev data).
+3. Create a Render Web Service from this repo: build command `npm install`, start command `npm start`, environment variables `NODE_ENV=production` and `DATABASE_URL=<neon connection string>`.
+4. Render redeploys automatically on pushes to `master`. Free services sleep when idle, so the first request can take up to a minute.
+
 ## Endpoints
 
 The endpoints serve up the following:
