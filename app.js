@@ -23,6 +23,13 @@ app
   })
   .all(handleInvalidMethod);
 
+app
+  .route("/broken")
+  .get((req, res, next) => {
+    next(new Error("Deliberately broken endpoint"));
+  })
+  .all(handleInvalidMethod);
+
 app.use("/api", apiRouter);
 
 app.all("/*", (req, res, next) => {

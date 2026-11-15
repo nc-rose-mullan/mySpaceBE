@@ -35,6 +35,14 @@ describe('space api', () => {
             expect(body.msg).to.equal('Not found: Path not found');
           });
       });
+      it('GET /broken - 500: internal server error', () => {
+        return request
+          .get('/broken')
+          .expect(500)
+          .then(({ body }) => {
+            expect(body.msg).to.equal('Internal Server Error');
+          });
+      });
       it('PATCH DELETE PUT POST / - 405: method not allowed', () => {
         const invalidMethods = ['post', 'patch', 'put', 'delete'];
         return Promise.all(
